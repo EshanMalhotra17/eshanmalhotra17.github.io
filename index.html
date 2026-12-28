@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Eshan Malhotra</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Aerodynamics, CAD and hardware projects by Eshan Malhotra, first-year engineering student at Purdue.">
+<meta property="og:title" content="Eshan Malhotra">
+<meta property="og:description" content="Aerodynamics, CAD and hardware projects by a first-year engineering student at Purdue.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2747'/%3E%3Cpath d='M3 17C5 9 17 10 29 20C18 19 6 23 3 17Z' fill='%23f5a81c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f1e6,#0a1830);--ink:light-dark(#10233f,#ece7d8);--mut:light-dark(#4b5b73,#a9b5c8);--line:light-dark(#c9c4b3,#2b4062);--card:light-dark(#fffdf6,#11233f);--navy:#0f2747;--amber:#f5a81c;--hot:light-dark(#9a5b00,#f5a81c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:21px}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%}
+.mono,output,figcaption,dt{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;line-height:1.5}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+section{padding-block:clamp(44px,6vw,88px);border-top:1px solid var(--line)}
+button,.btn{font:500 15px/1.2 "Space Grotesk",system-ui,sans-serif;min-height:44px;padding:11px 16px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;border-radius:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--amber);cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.meta{color:var(--mut);margin:10px 0 18px}.row{display:flex;flex-wrap:wrap;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line)}.pad{padding:clamp(14px,2vw,22px)}
+figure{margin:0}figcaption{color:var(--mut);padding-top:8px}
+.zoom{padding:0;border:1px solid var(--line);background:#f5f5f5;display:block;width:100%;cursor:zoom-in}.zoom img{width:100%;height:100%;object-fit:contain}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#f5f1e6;border-bottom:1px solid #35507a}
+nav .w{display:flex;gap:20px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav a{text-decoration:none;font-size:15px;padding:11px 0;flex:none}nav a:first-child{font-weight:700;margin-right:auto}nav a:hover{color:var(--amber)}
+header{position:relative;background:var(--navy);color:#f5f1e6;overflow:hidden;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:32px 32px}
+#flow{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:ns-resize;mask-image:linear-gradient(90deg,#0002 12%,#000 48%)}
+header .w{position:relative;pointer-events:none;min-height:min(78vh,680px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-block:clamp(32px,5vw,64px) 24px}
+header a,header input{pointer-events:auto}
+h1{font-size:clamp(42px,6.4vw,76px)}header .lead{font-size:clamp(17px,1.8vw,20px);max-width:35ch;margin:16px 0 22px}
+header .seek{color:var(--amber);font-weight:700;font-size:clamp(17px,1.8vw,20px);margin:0 0 20px}header .lead{margin-bottom:12px!important}header .btn.a{background:var(--amber);border-color:var(--amber);color:#10233f}header .btn:not(.a){background:#0f2747}
+.ctl{align-self:flex-end;width:min(400px,100%);background:#0f2747e8;border:1px solid #4a658f;padding:12px 16px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-size:15px}.ctl small{display:block;font-size:13.5px;line-height:1.45;color:#c3cee0}
+@media(max-width:820px){header .w{min-height:760px}#flow{mask-image:linear-gradient(#0002 34%,#000 48%)}}
+</style>
+<nav aria-label="Sections"><div class="w"><a href="#top">Eshan Malhotra</a><a href="#f1">F1 floor</a><a href="#wing">Rear wing</a><a href="#momentum">Team drone</a><a href="#vtol">VTOL</a><a href="#glare">Glare blocker</a><a href="#gps">GPS</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<header id="top"><canvas id="flow" aria-hidden="true"></canvas><div class="w">
+<div><h1>Eshan<br>Malhotra</h1><p class="lead">First-year engineering student at Purdue, headed for aerospace. I model it in CAD, run the CFD, then build it.</p><p class="seek">Looking for a summer 2027 internship</p>
+<div class="row"><a class="btn a" href="#projects">See the projects</a><a class="btn" href="https://drive.google.com/file/d/1liGozWEBrAFplpOqGBS5RAazwzJY-xsj/view">Résumé (PDF)</a><a class="btn" href="https://www.linkedin.com/in/eshan-malhotra-762101398/">LinkedIn</a></div></div>
+<div class="ctl"><label for="aoa">Tilt the airfoil <output id="aoaO" class="mono"></output></label><input id="aoa" type="range" min="-4" max="14" step="0.5" value="6"><small>Ideal potential flow, solved live in your browser. This wing never stalls. Real ones do, which is why I run CFD.</small></div>
+</div></header>
+<main>
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:28px}.cards a{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);transition:border-color .2s}.cards a:hover{border-color:var(--amber)}.cards a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.cards .th{aspect-ratio:16/9;background:#0f2747;overflow:hidden}.cards .th>*{width:100%;height:100%;object-fit:cover;display:block}.cards .tx{padding:14px 16px 18px}.cards p{margin:6px 0 0;font-size:16px;line-height:1.5}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr);gap:12px}.cards a{display:grid;grid-template-columns:112px minmax(0,1fr)}.cards .th{aspect-ratio:auto}.cards .tx{padding:12px 14px}.cards h3{font-size:18px}.cards p{font-size:15px;line-height:1.4}}
+</style>
+<section id="projects"><div class="w"><h2>Projects</h2><div class="cards">
+<a href="#f1"><div class="th"><img src="img/f1u-base.webp" alt="" loading="lazy"></div><div class="tx"><h3>F1 floor</h3><p>In CFD, jet-engine chevrons cut drag 14.5% and raised downforce per unit of drag from 3.01 to 3.11.</p></div></a>
+<a href="#wing"><div class="th"><img src="img/rw-153.webp" alt="" loading="lazy" style="object-position:50% 35%"></div><div class="tx"><h3>Rear wing</h3><p>28% more simulated downforce over the first six of ten CFD runs.</p></div></a>
+<a href="#momentum"><div class="th"><img src="img/mo-full.webp" alt="" loading="lazy"></div><div class="tx"><h3>Search-and-rescue drone</h3><p>Designed the arms. They mounted to the chassis on the first 75% scale print.</p></div></a>
+<a href="#vtol"><div class="th"><svg viewBox="0 0 640 330" aria-hidden="true"><use href="#craft" width="640" height="330"/></svg></div><div class="tx"><h3>Tilt-motor VTOL</h3><p>In design: a fixed-wing drone whose wingtip motors tilt for takeoff and cruise.</p></div></a>
+<a href="#glare"><div class="th"><img src="img/cap2.webp" alt="" loading="lazy"></div><div class="tx"><h3>Headlight glare blocker</h3><p>A prototype that spots the brightest light and moves film in front of it.</p></div></a>
+<a href="#gps"><div class="th"><svg viewBox="0 0 320 180" aria-hidden="true" fill="none"><path d="M0 110H320" stroke="#4a658f"/><path d="M2 146L7 136L12 127L18 120L23 114L29 108L34 103L39 99L45 95L50 92L56 89L61 86L66 84L72 81L77 79L83 77L88 75L93 74L99 72L104 71L110 69L115 68L120 67L126 66L131 65L137 64L142 63L147 62L153 61L158 60L164 60L169 59L174 58L180 58L185 57L191 56L196 56L201 55L207 55L212 54L217 54L223 53L228 53L234 52L239 52L244 52L250 51L255 51L261 50L266 50L271 50L277 49L282 49L288 49L293 49L298 48L304 48L309 48L315 47L320 47" stroke="#f5f1e6" stroke-width="4"/><circle cx="170" cy="59" r="9" fill="#f5a81c"/></svg></div><div class="tx"><h3>GPS clock drift</h3><p>Worked out why a real satellite’s clock gains 38.4 microseconds a day.</p></div></a>
+</div></div></section>
+
+
+<style>
+.cfg{position:sticky;top:52px;z-index:3;background:var(--card);display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}.cfg button{border:0;border-right:1px solid var(--line);flex:1 1 auto;justify-content:center}.cfg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.view{margin:0;padding:clamp(12px,1.6vw,18px) clamp(14px,2vw,22px) 0}.view .hd{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center;margin-bottom:10px}.view .hd b{font-size:17px}.view .zoom{border:0;background:none}.view .zoom img{height:auto}
+.key{display:flex;align-items:center;gap:8px;font:13px "IBM Plex Mono",monospace;color:var(--mut)}.key img{width:110px;height:11px}.sub{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.sub button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+#f1 .two{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}@media(max-width:820px){#f1 .two{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:86px minmax(0,1fr) 150px;gap:12px;align-items:center;margin:10px 0}.bar i{display:block;height:20px;background:light-dark(#0f2747,#8fb0e0);transition:width .4s}.bar .tr{position:relative;background:light-dark(#e7e1cf,#1c3357)}.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--amber)}
+.ld{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.ld b{font-size:52px;line-height:1;letter-spacing:-.03em}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}.strip .zoom{aspect-ratio:1.5}
+.bp .zoom{background:#0f2747}.bp img{filter:invert(1);mix-blend-mode:screen}
+@media(max-width:820px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.cfg button{padding-inline:7px;font-size:13.5px}.bar{grid-template-columns:76px minmax(0,1fr)}.bar output{grid-column:2}}
+</style>
+<section id="f1"><div class="w"><div class="two"><div>
+<h2>Jet-engine chevrons on a Formula One floor</h2>
+<p class="mono meta">CFD study, Jul 2025 – May 2026. Onshape, SimScale, k–ω SST RANS at 66 m/s</p>
+<p>Most of an F1 car’s downforce comes from its floor. I modeled a simplified one with venturi tunnels, a diffuser and strakes, then tested three features borrowed from aircraft and barn owls: serrated trailing edges, vortex generators and guide vanes.</p>
+<p>Serrations modeled on Boeing 777 and 787 nacelles cut drag by 14.5%. They also cost 11.9% of the downforce, so the net gain is in efficiency: 3.01 to 3.11.</p>
+<p>The floor sits higher and wider than a real car’s and has no wheels or front wing. Read the direction of each change, not the absolute forces.</p>
+<p>I presented the findings to UConn Physics classes.</p>
+<a class="btn" href="https://drive.google.com/file/d/1pKFS37rUbtPtjWKiqIkfCCWLbSzbFxzv/view">Read the paper</a>
+</div>
+<div class="panel"><div class="cfg" id="cfg" role="group" aria-label="Floor configuration"><button data-k="0" aria-pressed="true">Baseline</button><button data-k="1" aria-pressed="false">Serrated edge</button><button data-k="2" aria-pressed="false">Vortex gens + vanes</button></div>
+<figure class="view"><div class="hd"><b>Under the floor: pressure</b><span class="key">−1500<img src="img/cb-p.png" alt="Blue is low, red is high">1500 Pa</span></div><div class="sub" id="sub"></div><button class="zoom"><img id="uimg" src="img/f1u-base.webp" alt=""></button><figcaption id="ucap"></figcaption></figure>
+<figure class="view"><div class="hd"><b>Leaving the floor: air speed</b><span class="key">40<img src="img/cb-v.png" alt="Blue is slow, red is fast">77 m/s</span></div><button class="zoom"><img id="simg" src="img/f1s-base.webp" alt=""></button><figcaption id="scap"></figcaption></figure>
+<div class="pad"><div class="ld"><b id="ldv">3.11</b><span id="ldt">downforce per unit of drag</span></div><div id="bars"></div><p class="mono meta" style="margin:12px 0 0">Amber tick marks the baseline.</p></div></div></div>
+<div class="strip">
+<figure><button class="zoom"><img src="img/f1-cad.webp" alt="CAD render of the floor underside"></button><figcaption>Floor underside, Onshape</figcaption></figure>
+<figure class="bp"><button class="zoom"><img src="img/f1-drawing.webp" alt="Dimensioned engineering drawing of the floor"></button><figcaption>Dimensioned drawing</figcaption></figure>
+<figure><button class="zoom"><img src="img/f1-mesh.webp" alt="Cross-section of the CFD mesh"></button><figcaption>Mesh cross-section</figcaption></figure>
+<figure><button class="zoom"><img src="img/f1-wake.webp" alt="Particle trace of the swirling diffuser wake"></button><figcaption>Diffuser wake, baseline</figcaption></figure>
+<figure><button class="zoom"><img src="img/f1-serrcad.webp" alt="CAD of the floor from above with seven teeth along the trailing edge"></button><figcaption>Serrated trailing edge, from above</figcaption></figure>
+<figure><button class="zoom"><img src="img/f1-vgtab.webp" alt="CAD of the floor underside with guide vanes and vortex generators"></button><figcaption>From below: four curved vanes in the tunnels, three pairs of vortex generators at the diffuser</figcaption></figure>
+<figure><button class="zoom"><img src="img/f1-xserr.webp" alt="Flow cross-section for the serrated floor"></button><figcaption>Flow cross-section, serrated edge</figcaption></figure>
+<figure><button class="zoom"><img src="img/f1-xvg.webp" alt="Flow cross-section for the floor with vortex generators and vanes"></button><figcaption>Flow cross-section, vortex generators and vanes</figcaption></figure>
+</div></div></section>
+
+<style>
+#wing{background:light-dark(#ebe4d1,#0d1f3b)}#lab{display:grid;grid-template:auto 1fr/minmax(0,1fr) minmax(0,1fr);margin-top:clamp(24px,3vw,40px)}#pick{grid-area:1/1/3/2;padding:clamp(14px,2vw,24px);border-right:1px solid var(--line)}#lab #wt{margin:0;padding:6px clamp(14px,2vw,22px) 16px}
+@media(min-width:1000px){#wing .runs button{height:235px}#wing .runs.cl button{height:215px}#wing .runs i{zoom:1.45}}
+@media(max-width:600px){#lab{display:block}#pick{border:0;padding-block:8px 0}#lab #wfig{position:sticky;top:52px;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding-bottom:8px}#lab #wfig .zoom{aspect-ratio:1.9}#lab #wfig figcaption{min-height:0}#wing .runs button{height:118px}#wing .runs i{zoom:.55}}
+#wfig .zoom{aspect-ratio:1.3;border:0;border-bottom:1px solid var(--line);background:#0f2747;display:grid;place-items:center;color:#f5f1e6}#wfig .zoom{position:relative;overflow:hidden}#wfig img{position:absolute;inset:0}#wfig figcaption{padding:10px clamp(14px,2vw,22px) 0;min-height:4em}#wing .strip .zoom{aspect-ratio:1.1}
+.runs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end}
+.runs button{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:180px;padding:0;border:0;text-align:center;gap:6px}
+.runs.cl{grid-template-columns:repeat(5,minmax(0,1fr))}.runs.cl button{height:170px}.runs.cl i{border-bottom:3px dashed var(--card)}.runs i{display:block;background:light-dark(#0f2747,#8fb0e0)}.runs button[aria-pressed=true] i{background:var(--amber)}.runs button[aria-pressed=true]{font-weight:700}
+#wt{min-height:8.2em;margin-top:16px}#wt p{margin:4px 0 0}
+@media(max-width:700px){#wt{min-height:11em}}
+</style>
+<section id="wing"><div class="w"><div class="two"><div>
+<h2>28% more simulated downforce from a rear wing</h2>
+<p class="mono meta">CFD design study, fall 2026. SimScale</p>
+<p class="mono meta" style="margin-bottom:0">I modeled every version myself, baseline included. Background reading: a student race team’s aero training slides.</p>
+</div><div>
+<p>I designed a three-element wing from scratch, then reworked it one simulation at a time: a fourth element, new chords and angles, more camber and different slot gaps.</p>
+<p>My first rework made 15% more downforce for 60% more drag, and air was separating under the middle of the main element. Adjusting single angles barely helped. Resetting every chord, angle and camber position together did: more downforce than any earlier run, no extra drag over the last one, and even flow from center to edge.</p>
+<p>The gain wasn’t free. Run 6 makes 68% more drag than the baseline, so lift-to-drag fell from 4.0 to 3.0.</p>
+<p>I kept going with more span, more camber and smaller, steeper upper elements. The best version reaches a downforce coefficient of 1.53, up 18% from 1.30 in run 6.</p>
+<p>All ten runs model the wing alone, so they leave out the disturbed air a real car would send into it.</p>
+</div></div>
+<div class="panel" id="lab"><figure id="wfig"></figure><div id="pick">
+<div class="mono meta" style="margin:0 0 6px">Downforce by run, lbf at 27 mph. Pick a run.</div><div class="runs" id="runs"></div>
+<div class="mono meta" style="margin:16px 0 6px">Downforce coefficient as I kept going. Runs 7 to 10 at 30 mph. Zoomed in: bars start at 1.2, not zero.</div><div class="runs cl" id="runs2"></div>
+</div><div id="wt" aria-live="polite"></div></div>
+<div class="strip">
+<figure><button class="zoom"><img src="img/rw-front0.webp" alt="Front view of air speed around the baseline wing, even across the span"></button><figcaption>Baseline from the front: fast air is even across the span</figcaption></figure>
+<figure><button class="zoom"><img src="img/rw-front2.webp" alt="Front view of air speed around the rebuilt four-element wing with a slow notch at the center"></button><figcaption>Rebuilt four-element wing: slow air bites into the center</figcaption></figure>
+<figure><button class="zoom"><img src="img/rw-plate.webp" alt="Air speed around the endplate"></button><figcaption>Flow around the endplate</figcaption></figure>
+<figure><button class="zoom"><img src="img/rw-edge.webp" alt="Air speed near the edge of a late version of the wing"></button><figcaption>A late version near its edge, with a slow wake behind the upper elements</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+#mlab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);}#mpic{position:relative;align-self:start}#mpic img{width:100%}
+#mpic button{position:absolute;width:44px;min-height:44px;height:44px;margin:-22px 0 0 -22px;padding:0;justify-content:center;border-radius:50%;border:2.5px solid #fff;background:#0f2747e6;color:#fff;font-weight:700;font-size:17px}#mpic button[aria-pressed=true]{background:var(--amber);color:#10233f}
+#mdet{border-left:1px solid var(--line);display:flex;flex-direction:column}#mdet .zoom{border:0;aspect-ratio:1.45;background:#fff;overflow:hidden}#mdet figure{display:contents}#mdet figcaption{position:absolute;clip-path:inset(50%)}#mtx{padding:16px clamp(14px,2vw,22px) 20px}#mtx p{margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:16px clamp(14px,2vw,22px);border-top:1px solid var(--line);margin:0}.stats b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1}.stats span{font-size:15px;color:var(--mut)}
+.after{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);margin-top:32px;align-items:center}.plan{display:grid;gap:18px}.plan>div{border-top:2px solid var(--ink);padding-top:12px}.plan p{margin:4px 0 0}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#mlab{grid-template-columns:minmax(0,1fr)}#mdet{border:0;order:0}#mlab>div:first-child{display:contents}#mpic{order:-1}#mlab .stats{order:1}#mdet .zoom{aspect-ratio:1.8}.after{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="momentum"><div class="w"><div class="two"><div>
+<h2>Arms for a search-and-rescue drone</h2>
+<p class="mono meta">Purdue Momentum UAV team, fall 2026 – present. Onshape, 3D printing</p>
+</div><div>
+<p>Our eight-person team is building Pathfinder, a drone made from the ground up with the goal of flying search and rescue fully on its own. I’m responsible for the arms and for making sure they fit the chassis.</p>
+<p>Before committing to full size, we printed the whole airframe at 75% scale to check that everything goes together. The arms mounted to the body and the battery tray slid in on the first try. <b>Pick a point on the drone</b> to see how the arms work.</p>
+</div></div>
+<div class="panel" style="margin-top:clamp(24px,3vw,40px)"><div id="mlab"><div><div id="mpic"><img src="img/mo-full.webp" alt="Black 3D-printed quadcopter frame, four arms bolted around a square chassis"><button data-k="0" style="left:55.3%;top:87%" aria-label="Motor mount">1</button><button data-k="1" style="left:38.5%;top:44%" aria-label="Arm to chassis joint">2</button><button data-k="2" style="left:57.5%;top:52%" aria-label="Screws and inserts">3</button></div>
+<div class="stats"><div><b>75%</b><span>scale of this print</span></div><div><b>7</b><span>printed parts</span></div><div><b>8.5 h</b><span>total print time</span></div><div><b>129 g</b><span>printed mass</span></div></div></div>
+<div id="mdet"><figure id="mfig"></figure><div id="mtx" aria-live="polite"></div></div></div></div>
+<div class="after"><figure><button class="zoom"><img src="img/mo-team.webp" loading="lazy" alt="Five teammates in suits beside a projected slide reading Pathfinder, with the printed drone frame on a table"></button><figcaption>Pathfinder final presentation, December 5, 2026. I’m second from the right, and the 75% print is on the table.</figcaption></figure><div class="plan"><div><h3>What held us back</h3><p>We planned to take off and land with ArduPilot in the first semester. Parts ran over budget, so electronics moved to the spring.</p></div><div><h3>What I’m doing next</h3><p>Learning FEA in Fusion 360 so I can test generatively designed arms that are lighter and still strong enough.</p></div><div><h3>Where the team is going</h3><p>A full-scale airframe with electronics, then flight with ArduPilot, then computer vision and autonomy.</p></div></div></div>
+</div></section>
+
+<style>
+#vtol{background:var(--navy);color:#f5f1e6}#vtol .meta,#vtol figcaption{color:#c3cee0}
+#vtol .draw{border:1px solid #4a658f;padding:16px}#craft{width:100%;height:auto;display:block}@media(max-width:600px){#craft text{font-size:23px}}
+.foils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:clamp(28px,4vw,48px)}.foils .zoom{aspect-ratio:1.9}.foils dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:12px 0 0}.foils dd{margin:0;font-size:26px;font-weight:700;line-height:1.2}.foils dt{color:#c3cee0}
+.foils .best dd:last-child{color:var(--amber)}.next{border:1px solid var(--amber);padding:18px 20px;margin-top:28px}.next p{margin:6px 0 0}
+@media(max-width:600px){.foils{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="vtol"><div class="w"><div class="two"><div>
+<h2>A fixed-wing drone that takes off straight up</h2>
+<p class="mono meta">Independent design, Jul 2026 – present. Onshape, SimScale</p>
+<p>Two motors at the wingtips tilt from vertical to horizontal, and a dedicated tail motor handles yaw in hover. A quadplane would be simpler, but it hauls its lift motors through cruise as dead weight. I picked the tilt layout for better forward-flight efficiency.</p>
+<p>Preliminary CAD of the airframe is done. Structural layout and fabrication planning come next.</p>
+<label for="tilt" style="display:flex;justify-content:space-between;gap:16px"><span style="flex:none">Motor tilt</span> <output id="tiltO"></output></label><input id="tilt" type="range" min="0" max="90" value="35">
+</div>
+<div class="draw"><svg id="craft" viewBox="0 0 640 330" role="img" aria-label="Side-view schematic of the drone with a tilting wingtip motor" fill="none" stroke="#f5f1e6" stroke-width="2" stroke-linejoin="round">
+<path d="M70 190C90 160 150 150 230 150C360 150 470 165 575 172L590 182C470 200 330 216 200 216C130 216 80 210 70 190Z" fill="#17365f"/>
+<path d="M110 172C130 158 165 155 190 156L184 176C160 180 130 180 110 172Z" fill="#28507f"/>
+<path d="M535 172L572 96L604 96L590 180Z" fill="#17365f"/>
+<path d="M212 186C222 166 300 170 372 190C310 196 230 200 212 186Z" fill="#28507f"/>
+<path d="M590 182h22M612 162v40" stroke="#f5f1e6"/><rect x="600" y="174" width="12" height="16" fill="#28507f"/>
+<g id="rot"><rect x="212" y="174" width="62" height="22" rx="6" fill="#0f2747"/><path d="M212 185h-12"/><path d="M200 133C194 150 194 172 200 185C206 198 206 220 200 237" stroke-width="3"/></g>
+<circle cx="256" cy="185" r="5" fill="#f5a81c" stroke="none"/>
+<g stroke="#f5a81c" stroke-width="3" id="vec"></g>
+<g fill="#f5f1e6" stroke="none" font-family="IBM Plex Mono,monospace" font-size="15"><text x="300" y="262">tilting wingtip motor</text><text x="636" y="236" text-anchor="end">tail motor</text><text x="16" y="318" fill="#c3cee0">Schematic, not to scale</text></g><path d="M294 256L262 200M590 222L608 200" stroke-width="1"/>
+</svg></div></div>
+<div class="foils">
+<figure class="best"><button class="zoom"><img src="img/af1t.webp" alt="Particle traces around airfoil 1"></button><figcaption>Custom airfoil 1, k–ω SST at 12 m/s</figcaption><dl><div><dt>Lift</dt><dd>0.0507 N</dd></div><div><dt>Drag</dt><dd>0.0345 N</dd></div><div><dt>Lift / drag</dt><dd>1.47</dd></div></dl></figure>
+<figure><button class="zoom"><img src="img/af2t.webp" alt="Particle traces around airfoil 2"></button><figcaption>Custom airfoil 2, same flow volume</figcaption><dl><div><dt>Lift</dt><dd>0.0453 N</dd></div><div><dt>Drag</dt><dd>0.0386 N</dd></div><div><dt>Lift / drag</dt><dd>1.17</dd></div></dl></figure>
+</div>
+<div class="next"><h3>What the tests decided</h3><p>Airfoil 1 won on lift and drag, but I’m not flying either one. The aircraft will use a Clark Y, because its flat bottom is far easier to build around, with a symmetrical section for the tail. <a href="https://drive.google.com/file/d/1LRlTN2WxnqjmSjrYj1TyzCyWlj5i2OUm/view">See the test notes</a></p></div>
+</div></section>
+
+<style>
+#road{display:block;width:100%;aspect-ratio:16/10;background:#060a14;cursor:crosshair;touch-action:pan-y}
+.read{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.build{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}.build .zoom{aspect-ratio:1.25}.build .ph img{object-fit:cover}
+@media(max-width:820px){.build{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="glare"><div class="w"><div class="two"><div>
+<h2>A robot arm that blocks headlight glare</h2>
+<p class="mono meta">Engineering capstone, 2025 – 2026. Raspberry Pi, Arduino, OpenCV, Onshape, KiCad</p>
+<p>A camera on the dashboard finds the brightest light in view. The Raspberry Pi sends its coordinates to an Arduino, which drives a servo and a linear actuator to hold polarized film between that light and the driver’s eyes.</p>
+<p>I wrote the Python and Arduino code, designed the electronics case in Onshape and laid out a preliminary PCB in KiCad.</p>
+<p><b>Move your pointer or finger over the road</b> to drive the oncoming headlight. The arm has to catch it.</p>
+</div>
+<div class="panel"><canvas id="road" role="img" aria-label="Simulated night road where a film patch on an arm follows a headlight"></canvas><div class="pad read"><output id="roadO"></output><button id="film" aria-pressed="true">Film on</button></div><p class="mono meta" style="margin:0;padding:0 22px 16px">Illustrative simulation, not project footage.</p></div></div>
+<div class="build">
+<figure class="ph"><button class="zoom"><img src="img/cap1.webp" alt="Screen showing the tracker boxing the brightest light on a night road"></button><figcaption>The real tracker, locked on</figcaption></figure>
+<figure class="ph"><button class="zoom"><img src="img/cap2.webp" alt="Prototype case with Raspberry Pi, camera, servo and linear actuator"></button><figcaption>Prototype in its case</figcaption></figure>
+<figure class="ph"><button class="zoom"><img src="img/cap0.webp" alt="Arduino, breadboard, motor driver, servo and linear actuator"></button><figcaption>Motor control on the bench</figcaption></figure>
+<figure class="bp"><button class="zoom"><img src="img/cap5.webp" alt="Dimensioned drawing of the electronics case"></button><figcaption>Case drawing, inches</figcaption></figure>
+</div></div></section>
+
+<style>#orb{display:block;width:100%;height:330px}.pre{margin-top:4px}.pre button{padding-inline:12px}.big{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+#gps{background:light-dark(#ebe4d1,#0d1f3b)}</style>
+<section id="gps"><div class="w"><div class="two"><div>
+<h2>Why GPS clocks are built to run slow</h2>
+<p class="mono meta">Research paper, Cornell ASTRO 1106 with Prof. Adam Brazier, summer 2025</p>
+<p>Orbital speed slows a satellite’s clock. Weaker gravity speeds it up. I worked through both effects for a real satellite, USA 545 (GPS III SV08), from its published orbit.</p>
+<p>Gravity wins. The clock gains 4.448 × 10⁻¹⁰ seconds every second, about 38.4 microseconds a day, so engineers tune it slow before launch and correct it from the ground afterward.</p>
+<a class="btn" href="https://drive.google.com/file/d/1uxbiKu5WaTXJ7kOA2W36tMsOIzFuFIQG/view">Read the paper</a>
+</div><div class="panel pad">
+<div class="big" id="net"></div><div id="netT"></div>
+<svg id="orb" role="img" aria-label="Clock drift against altitude"></svg>
+<label for="alt" style="display:flex;justify-content:space-between">Altitude <output id="altO"></output></label><input id="alt" type="range" min="200" max="38000" step="1" value="20181">
+<div class="row pre"><button data-a="420">Space Station</button><button data-a="3189">Break-even</button><button data-a="20181">USA 545</button><button data-a="35786">Geostationary</button></div>
+</div></div></div></section>
+
+<style>
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin-top:28px}.jobs article{border-top:2px solid var(--ink);padding:16px 0 24px}.jobs .mono{color:var(--mut);margin:4px 0 8px}.jobs p{margin:0}.jobs .per{grid-column:1/-1;display:grid;grid-template-columns:clamp(130px,24vw,260px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;padding-bottom:28px}.per img{width:100%;height:auto}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}.facts h2{font-size:30px;margin-bottom:16px}.facts ul{list-style:none;margin:0;padding:0}.facts li{border-top:1px solid var(--line);padding:11px 0}.facts li span{display:block;color:var(--mut);font-size:15px}
+@media(max-width:820px){.jobs,.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience"><div class="w"><h2>Teams and work</h2><div class="jobs">
+<article class="per"><img src="img/me-per.webp" width="448" height="640" loading="lazy" alt="Eshan in a respirator, goggles, gloves and a stained lab coat in the shop"><div><h3>Purdue Electric Racing</h3><div class="mono">Aero manufacturing, 2026 – present</div><p>Hands-on composites work for the aero parts on Purdue’s electric Formula SAE car. I prepare sealed foam molds, fill and sand them with Bondo, and lay up carbon fiber.</p><p class="mono" style="margin-top:14px">In the shop at Purdue’s Bechtel Innovation Design Center.</p></div></article>
+<article><h3>Purdue Momentum</h3><div class="mono">Arm design, UAV team, 2026 – present</div><p>Responsible for the arms, and how they mount to the chassis, on Pathfinder, a search-and-rescue drone.</p></article>
+<article><h3>The Floow, Sheffield</h3><div class="mono">Lead Intern, Jun – Sept 2025</div><p>Helped build an AI outreach tool for auto insurers and added its “Nested Companies” and “Cold List” features. Sorted 2,000+ entries and supported outreach to 500+ companies.</p></article>
+<article><h3>Russian School of Mathematics</h3><div class="mono">Tutor, Mar – Nov 2025</div><p>Taught 20+ K–10 students arithmetic through pre-calculus. Average final exam grades rose from B- to A.</p></article>
+<article><h3>Rocky Hill Model UN</h3><div class="mono">Director General of Finances, Sept 2024 – Mar 2026</div><p>Led a 14-person finance team for 60+ delegate conferences and earned $800+ in profit over two years.</p></article>
+</div></div></section>
+<section><div class="w facts">
+<div><h2>Education</h2><ul><li>Purdue University<span>First-Year Engineering, pursuing Aerospace. Class of 2030</span></li><li>Cornell University, summer 2025<span>Relativity, Cosmology, and Black Holes. A+</span></li><li>UC San Diego, summer 2025<span>Linear Algebra. A</span></li><li>Rocky Hill High School, 2026<span>GPA 4.03 weighted, rank 9 of 167, SAT 1550</span></li></ul></div>
+<div><h2>Tools</h2><ul><li>CAD<span>Siemens NX, Onshape, Fusion 360, Revit, SketchUp</span></li><li>CFD<span>SimScale, AirShaper</span></li><li>Programming<span>Python (OOP, NumPy), Arduino C, Excel</span></li><li>Hardware<span>Arduino, Raspberry Pi, computer vision, KiCad</span></li><li>Composites<span>Carbon fiber layups, foam molds, Bondo, sanding</span></li></ul></div>
+<div><h2>Also</h2><ul><li>FIRST Robotics, Athena’s Warriors<span>Helped design and build the drivetrain, 2025 pre-season</span></li><li>MIT Beaver Works (BWSI) courses<span>Python, Git, autonomous air vehicle racing</span></li><li>Varsity Math Team and Science Bowl<span>Rocky Hill High School</span></li><li>On the shelf<span>Centrifugal Compressors, Ronald Aungier</span><span>To Engineer Is Human, Henry Petroski</span></li></ul></div>
+</div></section>
+</main>
+<style>footer{background:var(--amber);color:#10233f;padding-block:clamp(40px,6vw,80px)}footer .w{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,22vw,270px);gap:clamp(24px,4vw,56px);align-items:center}.me{width:100%;height:auto;border:3px solid #10233f}@media(max-width:640px){footer .w{grid-template-columns:minmax(0,1fr)}.me{width:170px;order:-1}}footer .big{display:inline-block;margin:14px 0 20px;font-size:clamp(23px,5vw,52px);overflow-wrap:anywhere}
+dialog{border:0;padding:0;background:#f5f5f5;color:#10233f;max-width:min(1200px,94vw);max-height:92vh}dialog::backdrop{background:#060f20d9}dialog img{max-height:78vh;width:auto;margin:auto}dialog div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 14px}</style>
+<footer id="contact"><div class="w"><div><h2>Looking for a summer 2027 internship</h2><a class="big" href="mailto:eshanmid@gmail.com">eshanmid@gmail.com</a><div class="row"><button id="copy">Copy email</button><a class="btn" href="https://drive.google.com/file/d/1liGozWEBrAFplpOqGBS5RAazwzJY-xsj/view">Résumé (PDF)</a><a class="btn" href="https://www.linkedin.com/in/eshan-malhotra-762101398/">LinkedIn</a></div></div><img class="me" src="img/me.webp" width="640" height="701" loading="lazy" alt="Eshan Malhotra in a suit and tie"></div></footer>
+<dialog id="box" aria-label="Enlarged image"><img alt=""><div><span class="mono"></span><button>Close</button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// size a canvas to its box, in CSS pixels
+const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,w,h]};
+// run a draw loop only while its element is on screen
+const loop=(el,f)=>{let on=0,id=0;const go=t=>{f(t);id=on&&!still?requestAnimationFrame(go):0};new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;if(on&&!id)id=requestAnimationFrame(go)}).observe(el)};
+
+/* Hero: Joukowski airfoil in potential flow */
+const mx=-.1,my=.14,R=Math.hypot(1-mx,my),beta=Math.asin(my/R);let al=0,lines=[],bg=document.createElement('canvas'),fx,fw,fh,sc,ox,oy;
+const vel=(x,y)=>{ // dw/dzeta at zeta
+ const a=x-mx,b=y-my,r2=a*a+b*b,ca=Math.cos(al),sa=Math.sin(al),k=R*R/(r2*r2),p=a*a-b*b,q=-2*a*b,g=2*R*Math.sin(al+beta)/r2;
+ return[ca-k*(ca*p-sa*q)+g*b,-sa-k*(ca*q+sa*p)+g*a]};
+const map=(x,y)=>{const r=x*x+y*y,X=x+x/r,Y=y-y/r,c=Math.cos(al),s=Math.sin(al);return[X*c+Y*s,Y*c-X*s]};
+const scr=p=>[ox+p[0]*sc,oy-p[1]*sc];
+const solve=()=>{al=$('aoa').value*Math.PI/180;lines=[];const L=ox/sc+.6,E=(fw-ox)/sc+.6,H=Math.max(oy,fh-oy)/sc+.4,n=Math.round(H*2/.2);
+ for(let i=0;i<=n;i++){const y0=-H+i*2*H/n+.03,c=Math.cos(al),s=Math.sin(al);let x=-L*c-y0*s,y=-L*s+y0*c,T=0,pts=[],o;
+  for(let j=0;j<900;j++){let[u,v]=vel(x,y),m=Math.hypot(u,v)||1e-6;const q=map(x,y);
+   const r=x*x+y*y,A=1-(x*x-y*y)/(r*r),B=2*x*y/(r*r),sp=m/Math.max(Math.hypot(A,B),.05);
+   if(o)T+=Math.hypot(q[0]-o[0],q[1]-o[1])/Math.max(sp,.12);pts.push([...scr(q),sp,T]);o=q;if(q[0]>E)break;
+   const h=.035,x2=x+h/2*u/m,y2=y-h/2*v/m,[u2,v2]=vel(x2,y2),m2=Math.hypot(u2,v2)||1e-6;x+=h*u2/m2;y-=h*v2/m2;
+   const e=Math.hypot(x-mx,y-my);if(e<R*1.004){x=mx+(x-mx)*R*1.004/e;y=my+(y-my)*R*1.004/e}}
+  lines.push(pts)}
+ const d=Math.min(devicePixelRatio||1,2);bg.width=fw*d;bg.height=fh*d;const b=bg.getContext('2d');b.scale(d,d);b.lineWidth=1.4;b.globalAlpha=.62;
+ for(const p of lines)for(let i=3;i<p.length;i+=3){b.strokeStyle=tint(p[i][2]);b.beginPath();b.moveTo(p[i-3][0],p[i-3][1]);b.lineTo(p[i][0],p[i][1]);b.stroke()}
+ b.globalAlpha=1;b.beginPath();for(let t=0;t<=180;t++){const a=t/90*Math.PI-beta;b.lineTo(...scr(map(mx+R*Math.cos(a),my+R*Math.sin(a))))}b.closePath();b.fillStyle='#f5f1e6';b.fill();b.strokeStyle='#f5a81c';b.lineWidth=2;b.stroke();
+ $('aoaO').textContent=`${(+$('aoa').value).toFixed(1)}°, ideal Cl ${(2*Math.PI*R*Math.sin(al+beta)).toFixed(2)}`;if(still)flow(0)};
+const tint=s=>{const t=Math.max(0,Math.min(1,(s-.5)/1.2)),m=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k)),A=[74,120,190],B=[214,222,232],C=[245,168,28];return`rgb(${t<.45?m(A,B,t/.45):m(B,C,(t-.45)/.55)})`};
+const flow=t=>{if(!fx)return;fx.clearRect(0,0,fw,fh);fx.drawImage(bg,0,0,fw,fh);const gap=1.5;
+ for(const[n,p]of lines.entries()){let k=(t/900+n*.37)%gap,i=1;const e=p.at(-1)[3];for(;k<e;k+=gap){while(i<p.length-1&&p[i][3]<k)i++;fx.fillStyle=tint(p[i][2]);fx.beginPath();fx.arc(p[i][0],p[i][1],2.3,0,7);fx.fill()}}};
+const roF=new ResizeObserver(()=>{[fx,fw,fh]=fit($('flow'));const wide=fw>820;sc=wide?Math.min(fw*.115,fh*.23):fw*.19;ox=wide?fw*.67:fw*.5;oy=wide?fh*.42:fh*.6;solve()});roF.observe($('flow'));
+$('aoa').addEventListener('input',solve);loop($('flow'),flow);
+{let y0=null,a0;const c=$('flow');c.onpointerdown=e=>{y0=e.clientY;a0=+$('aoa').value;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(y0!==null){$('aoa').value=a0+(y0-e.clientY)/14;solve()}};c.onpointerup=c.onpointercancel=()=>y0=null}
+
+/* F1 configurations, forces from Table 3 of the paper */
+const F=[
+{d:955.516,l:2882.874,r:'3.01',s:['f1s-base','Slice through a tunnel. A: air speeding up in the tunnel. B: fast air over the leading edge. C: the slow wake.'],
+ u:[['','f1u-base','Seen from above, nose on the left. Blue is suction, strongest where the tunnels narrow. That suction is the downforce.']]},
+{d:816.801,l:2540.745,s:['f1s-serr','Slice through a tunnel. A: air leaving the serrated edge slows to about 60 m/s.'],
+ u:[['','f1u-serr','The pressure under the floor looks almost the same as the baseline. The teeth only change the trailing edge, so look at how the air leaves.']]},
+{d:864.49,l:2663.919,s:['f1s-vg','Slice through the solid center of the floor, not a tunnel, so don’t compare it directly with the other two.'],
+ u:[['Guide vanes','f1u-vane','The dashed lines in the tunnels are the guide vanes. The strong suction where the tunnels narrow is still there.'],['Vortex generators','f1u-vg','A lower slice of the same model, just under the tunnels. Low pressure gathers at the diffuser entrance, where the vortex generators sit. There is no baseline slice at this height, so this shows where, not how much they add.']]}];
+const pct=(a,b)=>{const p=(a/b-1)*100;return p?` (${p<0?'−':'+'}${Math.abs(p).toFixed(1)}%)`:''};
+const under=(f,j)=>{const v=f.u[j];$('uimg').src=`img/${v[1]}.webp`;$('uimg').alt='Pressure slice. '+v[2];$('ucap').textContent=v[2];
+ $('sub').innerHTML=f.u.length>1?f.u.map((x,i)=>`<button data-j="${i}" aria-pressed="${i===j}">${x[0]}</button>`).join(''):'';$('sub').onclick=e=>{const b=e.target.closest('button');if(b)under(f,+b.dataset.j)}};
+const show=k=>{const f=F[k],b=F[0];document.querySelectorAll('#cfg button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k==k));
+ under(f,0);$('simg').src=`img/${f.s[0]}.webp`;$('simg').alt='Side view of air speed. '+f.s[1];$('scap').textContent=f.s[1];
+ $('ldv').textContent=f.r||(f.l/f.d).toFixed(2);
+ $('bars').innerHTML=[['Drag',f.d,b.d],['Downforce',f.l,b.l]].map(([n,v,w])=>`<div class="bar"><span>${n}</span><div class="tr"><i style="width:${v/30}%"></i><u style="left:${w/30}%"></u></div><output>${v.toFixed(0)} N${pct(v,w)}</output></div>`).join('')};
+$('cfg').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)};show(0);for(const f of F)for(const n of[f.s[0],...f.u.map(x=>x[1])])new Image().src=`img/${n}.webp`;
+
+/* Rear wing, SimScale. Runs 1-6: lbf downforce and drag at 27 mph. Runs 7-10: downforce coefficient at 30 mph, no forces recorded. */
+const W=[['Baseline',20,5,'My original three-element design.'],['First rework',23,8,'A fourth element, plus a blunter nose at the center of the main one. More downforce, but flow still separates there.'],['Angle test',22.08,7.48,'Rebuilt wing with element 1 at 10°. Dropping it to 9° changed almost nothing: 21.8 lbf.'],['Ease flap',21.7,7.5,'Element 3 set 4° shallower and a Gurney flap added. Essentially no change.'],['New layout',24.4,7.5,'New chords, angles and camber positions on all four elements. Center and edge slices now look alike.'],['More camber',25.57,8.4,'25% more camber on elements 1 and 2, element 2 raised 2°, slots opened slightly.'],
+['More span',1.38,0,'Wider span and a little more camber.'],['Next revision',1.42,0,'Another revision, with a small Gurney flap on the last element.'],['New stack',1.44,0,'Smaller, steeper upper elements packed close behind the main one.'],['Best run',1.53,0,'Same layout with a thicker, more cambered main element.']],CL=[1.30,1.38,1.42,1.44,1.53];
+// slice shown for each run: image, alt text, caption (color scales differ, so each caption states its own)
+const V=t=>`Air speed at mid-span. Color scale runs 0 to ${t} mph.`,S=[['rw-base','Pressure around the three-element baseline','Air pressure at mid-span, Pa. Blue is the suction that makes downforce.'],['rw-v1','Slow air trailing off the main element',V(35)+' Slow air under element 1 is separation.'],['rw-v3','A thick band of slow air under the main element',V(35)+' The blue-green band under element 1 is separated flow.'],['rw-r4','Air speed around run 4','Air speed around the wing. Color scale runs 0 to 35 mph. Flow is attached at this slice.'],['rw-v4','Fast air attached under all four elements',V(45)+' The slow band is gone.'],['rw-v5','Fast air attached under a more cambered wing',V(45)+' Flow stays attached with more camber.'],['rw-138','Air speed around run 7',V(45)+' A slow wake trails off the last element.'],['rw-142','Air speed around run 8',V(45)+' Fast air now reaches under element 2.'],['rw-144','Air speed around run 9',V(45)+' Fast air runs under the full length of the main element.'],['rw-153','Air speed around the best run',V(45)+' Flow stays attached under the more cambered main element.']];
+const wing=k=>{const w=W[k],b=W[0],v=S[k];
+ $('wfig').innerHTML=`<button class="zoom"><img src="img/${v[0]}.webp" alt="${v[1]}"></button><figcaption>${v[2]}</figcaption>`;
+ document.querySelectorAll('.runs button').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.k===k));
+ const lbf=w[2]>0;$('wt').innerHTML=`<div class="ld"><b>${lbf?w[1].toFixed(1):w[1].toFixed(2)}</b><span>${lbf?`lbf downforce${pct(w[1],b[1])}, ${w[2].toFixed(1)} lbf drag${pct(w[2],b[2])}`:`downforce coefficient, ${Math.round((w[1]/CL[0]-1)*100)}% above run 6`}</span></div><p><b>${w[0]}.</b> ${w[3]}</p>`};
+const col=(k,t,h)=>`<button data-k="${k}" aria-label="Run ${k+1}, ${W[k][0]}, ${t}"><span class="mono">${t}</span><i style="height:${h}px"></i><span>${k+1}</span></button>`;
+$('runs').innerHTML=W.slice(0,6).map((w,i)=>col(i,w[1].toFixed(1),w[1]/25.57*120)).join('');
+// zoomed scale: bars start at 1.2, and the label above them says so
+$('runs2').innerHTML=CL.map((v,i)=>col(i+5,v.toFixed(2),(v-1.2)/.33*110)).join('');
+$('runs').onclick=$('runs2').onclick=e=>{const b=e.target.closest('button');if(b)wing(+b.dataset.k)};wing(9);
+
+/* Drone arm details */
+const M=[['mo-arms','Four printed drone arms side by side','Motor mount','Each arm ends in a cup that holds the motor. A hole under the cup lets the motor wires out.'],['mo-joint','CAD close-up of an arm flange screwed into the chassis corner','Arm-to-chassis joint','The arm splits into two flanges that wrap a corner of the chassis. Each flange sits inside a raised frame and takes two screws.'],['mo-insert','CAD close-up of a screw hole with a threaded insert behind it','Screws and heat-set inserts','The screws thread into heat-set inserts. They line up in the CAD assembly, but the inserts couldn’t be tested on the 75% print, so that check waits for full scale.']];
+const part=k=>{const m=M[k];$('mfig').innerHTML=`<button class="zoom"><img src="img/${m[0]}.webp" alt="${m[1]}" style="object-fit:cover"></button><figcaption>${m[2]}</figcaption>`;$('mtx').innerHTML=`<h3>${m[2]}</h3><p>${m[3]}</p>`;document.querySelectorAll('#mpic button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
+$('mpic').onclick=e=>{const b=e.target.closest('button');if(b)part(+b.dataset.k)};part(0);
+
+/* VTOL tilt: 90 = thrust up, 0 = thrust forward (left) */
+const tilt=()=>{const a=+$('tilt').value,r=a*Math.PI/180,x=256,y=185,u=Math.sin(r)*110,f=Math.cos(r)*110;$('rot').setAttribute('transform',`rotate(${a} ${x} ${y})`);
+ const ar=(X,Y,n)=>{const l=Math.hypot(X,Y);if(l<9)return'';const p=X/l,q=Y/l,sx=x+p*72,sy=y+q*72,ex=sx+X,ey=sy+Y;return`<path d="M${sx} ${sy}L${ex} ${ey}M${ex-p*11-q*7} ${ey-q*11+p*7}L${ex} ${ey}L${ex-p*11+q*7} ${ey-q*11-p*7}"/>`};
+ $('vec').innerHTML=ar(-f*.8,-u*.8);$('tiltO').textContent=`${a}°  ${a>75?'hover':a<15?'cruise':'transition'}: thrust ${Math.sin(r).toFixed(2)} up, ${Math.cos(r).toFixed(2)} forward`};
+$('tilt').oninput=tilt;tilt();
+
+/* Glare blocker */
+let rx,rw,rh,light={x:.72,y:.4},goal=null,arm={a:-1.2,l:.4},film=true,last=0;
+const roR=new ResizeObserver(()=>{[rx,rw,rh]=fit($('road'));road(last)});
+const dots=Array.from({length:26},(_,i)=>{const s=i%2?1:-1,z=((i*37)%26)/26;return[.5+s*(.05+z*z*.5),.46-z*z*.3,1+z*2.6,i%3]});
+const glow=(x,y,r,c,a)=>{const g=rx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);rx.fillStyle=g;rx.fillRect(x-r,y-r,2*r,2*r)};
+const road=t=>{if(!rx)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;
+ const g=goal||(still?light:{x:.6+.2*Math.sin(t/1700),y:.42+.1*Math.sin(t/1100)});light.x+=(g.x-light.x)*.25;light.y+=(g.y-light.y)*.25;
+ const w=rw,h=rh,px=w/2,py=h*.98,lx=light.x*w,ly=light.y*h,ta=Math.atan2(ly-py,lx-px),tl=Math.hypot(lx-px,ly-py)/h;
+ const st=still?9:dt;arm.a+=Math.max(-2.2*st,Math.min(2.2*st,ta-arm.a));arm.l+=Math.max(-.7*st,Math.min(.7*st,tl-arm.l));
+ const fxx=px+Math.cos(arm.a)*arm.l*h,fyy=py+Math.sin(arm.a)*arm.l*h,s=h*.12,cov=film&&Math.hypot(fxx-lx,fyy-ly)<s*.75;
+ rx.fillStyle='#060a14';rx.fillRect(0,0,w,h);rx.fillStyle='#11192b';rx.beginPath();rx.moveTo(w*.49,h*.47);rx.lineTo(w*.51,h*.47);rx.lineTo(w*1.05,h);rx.lineTo(-w*.05,h);rx.fill();
+ rx.fillStyle='#8a7a45';for(let i=0;i<6;i++){const z=((i+(still?0:t/900))%6)/6,y=h*(.47+.53*z*z);rx.fillRect(w/2-3*z,y,6*z,h*.07*z)}
+ for(const[x,y,r,c]of dots){glow(x*w,y*h,r*6,['255,190,90','255,120,80','190,215,255'][c],.75)}
+ const k=cov?.22:1;glow(lx,ly,h*.55,'255,244,214',.5*k);glow(lx,ly,h*.15,'255,255,245',k);if(!cov){rx.fillStyle='rgba(255,248,225,.10)';rx.fillRect(0,0,w,h)}
+ rx.strokeStyle='#5b8cff';rx.lineWidth=2;const q=h*.085;rx.strokeRect(lx-q,ly-q,2*q,2*q);
+ if(film){rx.strokeStyle='#9aa6b8';rx.lineWidth=6;rx.lineCap='round';rx.beginPath();rx.moveTo(px,py);rx.lineTo(fxx-Math.cos(arm.a)*s,fyy-Math.sin(arm.a)*s);rx.stroke();rx.save();rx.translate(fxx,fyy);rx.rotate(arm.a+Math.PI/2);rx.fillStyle='rgba(20,34,60,.55)';rx.fillRect(-s,-s,2*s,2*s);rx.strokeStyle='#f5a81c';rx.lineWidth=2.5;rx.strokeRect(-s,-s,2*s,2*s);rx.restore();rx.fillStyle='#f5a81c';rx.beginPath();rx.arc(px,py,8,0,7);rx.fill()}
+ $('roadO').textContent=`Target (${Math.round(light.x*640)}, ${Math.round(light.y*400)})  servo ${Math.round(-arm.a*180/Math.PI)}°  ${film?cov?'blocked':'tracking':'film off'}`};
+roR.observe($('road'));loop($('road'),road);
+$('road').onpointermove=$('road').onpointerdown=e=>{const b=$('road').getBoundingClientRect();goal={x:Math.max(.04,Math.min(.96,(e.clientX-b.left)/b.width)),y:Math.max(.06,Math.min(.72,(e.clientY-b.top)/b.height))};if(still){light={...goal};road(0)}};$('road').onpointerleave=()=>goal=null;
+$('film').onclick=()=>{film=!film;$('film').textContent=film?'Film on':'Film off';$('film').setAttribute('aria-pressed',film);road(last)};
+
+/* GPS drift, microseconds per day, circular orbit, constants from the paper */
+const K=6.6743e-11*5.9722e24/(2.998e8**2)*86400e6,RE=6378e3,sr=h=>-K/(2*(RE+h*1e3)),gr=h=>K*(1/RE-1/(RE+h*1e3)),sg=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
+const orb=()=>{const s=$('orb'),W=s.clientWidth,H=330,h=+$('alt').value,n=sr(h)+gr(h),X=v=>44+v/38000*(W-60),Y=v=>28+(60-v)/92*(H-64),P=f=>Array.from({length:120},(_,i)=>{const a=200+i/119*37800;return`${i?'L':'M'}${X(a).toFixed(1)} ${Y(f(a)).toFixed(1)}`}).join('');
+ const tx=(x,y,t,c='--mut',a='start')=>`<text x="${x}" y="${y}" fill="var(${c})" text-anchor="${a}" font-size="13.5">${t}</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=[-30,0,30,60].map(v=>`<path d="M44 ${Y(v)}H${W-16}" stroke="var(--line)" stroke-width="${v?1:2}"/>`+tx(36,Y(v)+5,v<0?'−30':v,'--mut','end')).join('')+tx(44,14,'Microseconds gained per day')+
+ `<g fill="none"><path d="${P(gr)}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 5"/><path d="${P(sr)}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="2 5"/><path d="${P(a=>sr(a)+gr(a))}" stroke="var(--ink)" stroke-width="3.5"/><path d="M${X(h)} 28V${H-36}" stroke="var(--amber)" stroke-width="2"/></g><circle cx="${X(h)}" cy="${Y(n)}" r="8" fill="var(--amber)" stroke="var(--ink)" stroke-width="2"/>`+
+ tx(W-16,Y(gr(38000))-9,'gravity','--mut','end')+tx(W-16,Y(sr(38000))+20,'speed','--mut','end')+tx(W-16,Y(sr(38000)+gr(38000))+20,'net','--ink','end')+tx(44,H-12,'0 km')+tx(W-16,H-12,'38,000 km','--mut','end');
+ $('net').textContent=(Math.abs(n)<.05?'0.0':sg(n))+' µs a day';$('netT').textContent=`Gravity ${sg(gr(h))}, speed ${sg(sr(h))}. ${Math.abs(n)<.05?'The two effects cancel.':n>0?'The orbiting clock runs fast.':'The orbiting clock runs slow.'}`;$('altO').textContent=h.toLocaleString('en-US')+' km'};
+$('alt').oninput=orb;document.querySelector('.pre').onclick=e=>{const b=e.target.closest('button');if(b){$('alt').value=b.dataset.a;orb()}};const roG=new ResizeObserver(orb);roG.observe($('orb'));
+
+/* Image viewer, copy */
+const box=$('box');document.addEventListener('click',e=>{const b=e.target.closest('button.zoom');if(!b)return;const i=b.querySelector('img');box.querySelector('img').src=i.src;box.querySelector('img').alt=i.alt;box.querySelector('span').textContent=b.parentElement.querySelector('figcaption').textContent;box.showModal()});
+box.onclick=e=>{if(e.target===box||e.target.tagName==='BUTTON')box.close()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('eshanmid@gmail.com');$('copy').textContent='Copied'}catch{$('copy').textContent='Select the address above'}};
+}
+</script></body></html>
